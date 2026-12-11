@@ -1,0 +1,282 @@
+"What is the primary purpose of `__init__` in a Python class?
+A. Destroy an object when it is no longer used
+B. Initialize a newly created instance
+C. Define a class-level constant
+D. Run a test before the class is imported"	"Answer: B
+`__init__` initializes instance state after an object is created."
+"What does a Python function return when execution reaches the end without a `return` statement?
+A. An empty list
+B. The value of the last expression
+C. `None`
+D. A `RuntimeError`"	"Answer: C
+Python functions implicitly return `None` if no value is returned explicitly."
+"Which command creates a virtual environment named `.venv`?
+A. `python -m venv .venv`
+B. `python --venv .venv`
+C. `pip install venv .venv`
+D. `pytest --venv .venv`"	"Answer: A
+The standard-library `venv` module creates an isolated environment."
+"Which function name follows pytest's default test-discovery convention?
+A. `check_vector_addition`
+B. `VectorAdditionCheck`
+C. `test_vector_addition`
+D. `vector_addition_test_case`"	"Answer: C
+By default, pytest discovers test functions whose names start with `test_`."
+"Given two same-length vectors `a = [1, 2]` and `b = [3, 4]`, what should `a + b` produce?
+A. `[4, 6]`
+B. `[3, 8]`
+C. `[1, 2, 3, 4]`
+D. `[2, 2]`"	"Answer: A
+Vector addition is component-wise: `[1 + 3, 2 + 4] = [4, 6]`."
+"Which command records staged changes in the local Git repository?
+A. `git push`
+B. `git commit`
+C. `git fetch`
+D. `git status`"	"Answer: B
+`git commit` stores the staged snapshot in the local repository."
+"For Two Sum, `nums = [3, 3]` and `target = 6`. Which indices form a valid answer?
+A. `[0, 0]`
+B. `[1, 1]`
+C. `[0, 1]`
+D. No solution exists"	"Answer: C
+The two equal values are at distinct indices 0 and 1."
+"What is a sensible behavior when adding vectors with different dimensions?
+A. Pad the shorter vector with zeros automatically
+B. Truncate the longer vector
+C. Raise a meaningful `ValueError`
+D. Return an empty vector"	"Answer: C
+Vector addition is defined for equal dimensions; an explicit exception makes the contract clear."
+"What does `git add file.py` do?
+A. Commits the file
+B. Pushes the file to GitHub
+C. Stages the file for the next commit
+D. Deletes the file from the working tree"	"Answer: C
+`git add` updates the index (staging area); it does not commit or push."
+"What is the time complexity of two nested loops that each iterate over an input of size `n`?
+A. `O(1)`
+B. `O(log n)`
+C. `O(n)`
+D. `O(n²)`
+---"	"Answer: D
+The inner loop runs approximately `n` times for each of `n` outer iterations."
+"What does a shallow copy of a list copy?
+A. The outer list and every nested object recursively
+B. Only the outer list; nested objects are still shared
+C. Only immutable elements
+D. A reference to the exact same list object"	"Answer: B
+A shallow copy creates a new outer container but retains references to nested objects."
+"Which statements about Python dictionaries are true?
+A. Dictionary keys must be hashable
+B. A key can occur multiple times as separate entries
+C. Assigning an existing key replaces its associated value
+D. Dictionaries preserve insertion order in modern Python"	"Answer: A, C, D
+Keys must be hashable, assigning an existing key updates its value, and insertion order is preserved."
+"What is the main risk of using a mutable object as a default argument?
+A. Python rejects the function definition
+B. A new object is created on every call
+C. The same default object is reused across calls
+D. The argument becomes immutable"	"Answer: C
+Default expressions are evaluated once when the function is defined, so a mutable default can retain state."
+"What is the difference between `is` and `==`?
+A. Both always compare object identity
+B. `is` compares identity; `==` compares equality
+C. `is` compares values; `==` compares types
+D. They are interchangeable for all objects"	"Answer: B
+Identity asks whether two references point to the same object; equality asks whether values compare equal."
+"What should `Vector.__add__` do when the other operand is not a compatible Vector?
+A. Silently return the left operand
+B. Add the scalar to every component
+C. Return an unrelated empty list
+D. Reject the unsupported operation clearly"	"Answer: D
+The class should define a clear supported operand contract rather than silently producing an incorrect result."
+"What is a pytest fixture primarily used for?
+A. Replacing Python's import system
+B. Providing reusable setup (and optionally teardown) for tests
+C. Running tests in random order only
+D. Converting every test into a class"	"Answer: B
+Fixtures centralize reusable test setup and can provide teardown after `yield`."
+"In the hash-map Two Sum algorithm, what value do we look up for the current number `x`?
+A. `target + x`
+B. `target * x`
+C. `target - x`
+D. `x / target`"	"Answer: C
+If the current value is `x`, its complement is `target - x`."
+"Which command shows the state of the working tree and staging area?
+A. `git status`
+B. `git commit`
+C. `git log --push`
+D. `git init --status`"	"Answer: A
+`git status` reports staged, unstaged and untracked changes."
+"What happens in this code if the loop never assigns to `found`?
+for value in values:
+if value == target:
+found = value
+print(found)
+A. It prints `None`
+B. It prints an empty string
+C. It raises `NameError`
+D. It raises `UnboundLocalError`"	"Answer: D
+Since `found` is a local variable that was never assigned, reading it raises `UnboundLocalError`."
+"What is the time complexity of this pattern?
+i = 1
+while i < n:
+for _ in range(n):
+do_work()
+i *= 2
+A. `O(n)`
+B. `O(log n)`
+C. `O(n log n)`
+D. `O(n²)`
+---"	"Answer: C
+The while loop executes `O(log n)` times and each pass performs `O(n)` work."
+"What does this code print?
+for number in [1, 2, 3]:
+if number == 2:
+break
+else:
+print(""completed"")
+A. Nothing
+B. `completed`
+C. `2`
+D. It raises `SyntaxError`"	"Answer: A
+A loop's `else` clause runs only when the loop completes without `break`. Here the loop breaks at 2."
+"What are the values after this unpacking?
+head, *middle, tail = [""A"", ""B"", ""C""]
+A. `head = ""A""`, `middle = [""B""]`, `tail = ""C""`
+B. `head = [""A""]`, `middle = ""B""`, `tail = [""C""]`
+C. `head = ""A""`, `middle = [""B"", ""C""]`, `tail = None`
+D. It raises `ValueError`"	"Answer: A
+The starred target collects the remaining middle items into a list."
+"What does this code print?
+class Counter:
+count = 0
+def increment(self):
+self.count += 1
+a = Counter()
+b = Counter()
+a.increment()
+print(Counter.count, a.count, b.count)
+A. `1 1 1`
+B. `0 1 0`
+C. `2 1 1`
+D. `0 0 0`"	"Answer: B
+`self.count += 1` creates/updates an instance attribute on `a`; the class attribute remains 0 and `b` still resolves to it."
+"Assume `Vector.__mul__` returns a new Vector using a list comprehension. What happens here?
+v2 = v1 * 2
+A. `v1.values` becomes `[2, 4, 6]`
+B. `v1.values` becomes `[1, 2, 3, 1, 2, 3]`
+C. `v1.values` remains `[1, 2, 3]`
+D. Both variables must reference the same object"	"Answer: C
+A new list is built for the result, so the original vector's values are not mutated."
+"Consider a pytest fixture:
+@pytest.fixture
+def resource():
+print(""setup"")
+yield object()
+print(""teardown"")
+When does teardown run for a test that uses this fixture?
+A. Before setup
+B. Immediately when `yield` is reached
+C. After the test using the fixture finishes
+D. Only if the test fails"	"Answer: C
+Code after `yield` is fixture teardown and runs after the dependent test completes."
+"Which command is the appropriate way to reverse a commit that has already been published and shared?
+A. `git reset --hard HEAD~1`
+B. `git revert `
+C. `git restore --source=HEAD~1 .`
+D. `git clean -fd`"	"Answer: B
+`git revert` creates a new commit that reverses the selected change without rewriting shared history."
+"Which statements should a correct Two Sum implementation satisfy?
+A. It must return two distinct indices
+B. It should support negative numbers
+C. It should return `None` (or a documented no-solution result) when no pair exists
+D. It may use the same array index twice if the value is half the target"	"Answer: A, B, C
+A valid pair uses distinct positions; integer inputs can be negative, and the no-solution behavior should be explicit."
+"What is the amortized time complexity of Python list `append`?
+A. `O(n)`
+B. `O(log n)`
+C. `O(1)`
+D. `O(n²)`"	"Answer: C
+Appends are amortized constant time; occasional resizing can take linear time."
+"A `finally` block executes before a pending `return` completes when the return occurs inside the associated `try` block.
+A. True
+B. False"	"Answer: A
+The `finally` block runs during stack unwinding before the function actually returns."
+"Python's `assert` statements can be removed when the interpreter runs with optimization enabled (for example, `python -O`).
+A. True
+B. False
+---"	"Answer: A
+Assertions are omitted under optimization, so they should not be used for essential runtime validation."
+"What does this function return on its second call?
+def collect(value, items=[]):
+items.append(value)
+return items
+first = collect(1)
+second = collect(2)
+A. `[2]`
+B. `[1, 2]`
+C. `[1]`
+D. It raises `TypeError`"	"Answer: B
+Default argument objects are created once when the function is defined; both calls mutate the same list."
+"A child class overrides a method but still needs the parent's implementation. Which expression is normally used?
+A. `parent.method(self)` is the only valid option
+B. `super().method()`
+C. `self.base.method()`
+D. `override.method()`"	"Answer: B
+`super()` follows the method resolution order and delegates to the next implementation."
+"If a Vector class implements `__len__`, what does `len(vector)` do?
+A. Calls `vector.__size__()`
+B. Returns the vector's magnitude
+C. Calls `vector.__len__()`
+D. Always returns 1"	"Answer: C
+`len(obj)` uses the object's `__len__` protocol method."
+"Which statements about pytest's `tmp_path` fixture and fixture lifecycle are correct?
+A. `tmp_path` provides a temporary directory unique to a test invocation
+B. Code after `yield` in a yield-fixture is teardown
+C. A fixture function should normally be called directly like an ordinary helper to obtain its value
+D. Pytest injects requested fixtures into test function parameters"	"Answer: A, B, D
+`tmp_path` is per-test temporary storage; yield fixtures support teardown; pytest injects fixtures by parameter name. Fixture functions should not be called directly."
+"You staged a file with `git add` but have not committed it. Which command removes it from the staging area while keeping the working-tree changes?
+A. `git restore --staged file.py`
+B. `git restore file.py`
+C. `git clean -f file.py`
+D. `git reset --hard file.py`"	"Answer: A
+`git restore --staged` unstages the file but leaves its working-tree edits intact."
+"Why should a hash-map Two Sum implementation check whether the complement exists before inserting the current value?
+A. To keep dictionary keys sorted
+B. To avoid using the same element index twice
+C. To make dictionary lookup O(n)
+D. To support only positive integers"	"Answer: B
+Looking up first ensures the current element cannot match itself at the same index."
+"What is the time complexity of this membership check inside a loop over a list?
+result = []
+for value in values:
+if value not in result:
+result.append(value)
+Assume `result` can grow proportionally to the input size.
+A. `O(1)`
+B. `O(log n)`
+C. `O(n)`
+D. `O(n²)`"	"Answer: D
+List membership is linear; performing it for each of n values yields quadratic worst-case work."
+"Which statements about `__eq__` and `__hash__` are correct?
+A. Defining `__eq__` may make instances unhashable by default
+B. Equal objects must have equal hash values when they are hashable
+C. Defining `__eq__` automatically guarantees that every instance remains hashable
+D. A class can explicitly set `__hash__ = None` to mark instances as unhashable"	"Answer: A, B, D
+Defining equality can disable the default hash; the equality/hash contract requires equal hashes for equal objects."
+"Pytest guarantees that test functions in a module run in the order in which they appear in the source file.
+A. True
+B. False"	"Answer: B
+Tests should be independent; default execution order is not a guarantee to rely on."
+"What is the main problem with modifying a list using `pop` while iterating over a range created from its original length?
+values = [10, 20, 30, 40]
+for i in range(len(values)):
+if values[i] < 30:
+values.pop(i)
+A. `range` automatically adjusts its indices after a removal
+B. Removing elements shifts later indices, which can cause skipped elements or `IndexError`
+C. `pop` always returns `None`
+D. Python forbids modifying lists inside loops
+---"	"Answer: B
+`pop` shifts subsequent elements left while the precomputed range keeps its original indices."
