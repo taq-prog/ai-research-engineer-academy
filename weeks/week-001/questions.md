@@ -1,13 +1,13 @@
 # Week 001 — Quiz Bank
 
-Four Python knowledge checks created for the Week 001 curriculum. Each quiz contains 10 questions and includes an answer key, explanations and hints.
+Five Python knowledge checks created for the Week 001 curriculum. Each quiz contains 10 questions and includes an answer key, explanations and hints.
 
 ## Quizzes
 
 1. [Quiz 1 — Knowledge Check](quizzes/quiz-01-knowledge-check.md) — Python fundamentals, functions, virtual environments, pytest discovery, Vector operations, Git, Two Sum and Big O.
 2. [Quiz 2 — Python Intermediate Basics](quizzes/quiz-02-python-intermediate-basics.md) — collection semantics, mutable defaults, equality vs identity, fixtures, debugging and complexity.
 3. [Quiz 3 — Intermediate](quizzes/quiz-03-intermediate.md) — control flow, unpacking, OOP, Vector behavior, fixture lifecycle, Git revert, Two Sum and Python runtime semantics.
-4. [Quiz 4 — Intermediate](quizzes/quiz-04-intermediate.md) — mutable defaults, inheritance, Python protocols, pytest fixtures, Git staging, Two Sum correctness, hashability and debugging.
+4. [Quiz 4 — Intermediate](quizzes/quiz-04-intermediate.md) — mutable defaults, inheritance, Python protocols, pytest fixtures, Git staging, Two Sum correctness, hashability and debugging.\n5. [Quiz 5 — Intermediate](quizzes/quiz-05-intermediate.md) — generator evaluation, method types, reflected Vector operators, hashability, fixture scope, flaky-test debugging, Git amend, Two Sum complexity and deep copying.
 
 ## Suggested use
 
