@@ -1,6 +1,6 @@
 # Week 001 — Quiz Bank
 
-Ten Python knowledge checks created for the Week 001 curriculum. Each quiz contains 10 questions and includes an answer key, explanations and hints.
+Eleven Python knowledge checks created for the Week 001 curriculum. Each quiz contains 10 questions and includes an answer key, explanations and hints.
 
 ## Quizzes
 
@@ -8,7 +8,7 @@ Ten Python knowledge checks created for the Week 001 curriculum. Each quiz conta
 2. [Quiz 2 — Python Intermediate Basics](quizzes/quiz-02-python-intermediate-basics.md) — collection semantics, mutable defaults, equality vs identity, fixtures, debugging and complexity.
 3. [Quiz 3 — Intermediate](quizzes/quiz-03-intermediate.md) — control flow, unpacking, OOP, Vector behavior, fixture lifecycle, Git revert, Two Sum and Python runtime semantics.
 4. [Quiz 4 — Intermediate](quizzes/quiz-04-intermediate.md) — mutable defaults, inheritance, Python protocols, pytest fixtures, Git staging, Two Sum correctness, hashability and debugging.
-4a. [Quiz 4 — Fresh Intermediate Set](quizzes/quiz-04-fresh-intermediate.md) — closure late binding, class methods, reflected operators, Vector immutability, pytest parametrization, monkeypatch, Git reflog, Two Sum duplicates, two-dimensional Big O and aliasing.
+4a. [Quiz 4 — Fresh Intermediate Set](quizzes/quiz-04-fresh-intermediate.md) — closure late binding, class methods, reflected operators, Vector immutability, pytest parametrization, monkeypatch, Git reflog, Two Sum duplicates, two-dimensional Big O and aliasing.\n5a. [Quiz 5 — Fresh Intermediate Set](quizzes/quiz-05-fresh-intermediate.md) — truth-value protocol, MRO, Vector iteration, pytest exception assertions and cleanup, Git cherry-pick/rebase, sorted Two Sum, recursive space complexity and breakpoints.
 5. [Quiz 5 — Intermediate](quizzes/quiz-05-intermediate.md) — generator evaluation, method types, reflected Vector operators, hashability, fixture scope, flaky-test debugging, Git amend, Two Sum complexity and deep copying.
 6. [Original Quiz 5 — November 21, 2026](quizzes/quiz-06-intermediate-nov-21.md) — generator laziness, property validation, exception chaining, Vector augmented assignment, pytest monkeypatch, Git stash, Two Sum sorting, dictionary complexity, context managers and eager argument evaluation.
 7. [Quiz 7 — Intermediate](quizzes/quiz-07-intermediate.md) — iterators, closures, exception handling, dataclasses, type hints, pytest parametrization, Git restore, Two Sum edge cases, Big O and dictionary order.
