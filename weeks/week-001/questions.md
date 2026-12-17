@@ -1,6 +1,6 @@
 # Week 001 — Quiz Bank
 
-Thirteen Python knowledge checks created for the Week 001 curriculum. Each quiz contains 10 questions and includes an answer key, explanations and hints.
+Fourteen Python knowledge checks created for the Week 001 curriculum. Each quiz contains 10 questions and includes an answer key, explanations and hints.
 
 ## Quizzes
 
@@ -17,6 +17,7 @@ Thirteen Python knowledge checks created for the Week 001 curriculum. Each quiz 
 9. [Quiz 9 — Intermediate](quizzes/quiz-09-intermediate.md) — dictionary views, functools caching, itertools.groupby, heapq, bisect, __slots__, structural pattern matching, assignment expressions, pytest capture fixtures and subprocess error handling.
 10. [Quiz 10 — Intermediate](quizzes/quiz-10-intermediate.md) — chained comparisons, abstract base classes, Vector dot product, pytest xfail, Git bisect/worktree, Two Sum, hash collisions, traceback debugging and identity.
 11. [Quiz 11 — Intermediate](quizzes/quiz-11-intermediate.md) — descriptors, object construction, functools.partial, Vector indexing, pytest warnings/approximation, annotated Git tags, queue complexity, Two Sum index preservation and warning diagnostics.
+12. [Quiz 12 — Intermediate](quizzes/quiz-12-intermediate.md) — exception handling, metaclass namespaces, nonlocal closures, Vector in-place addition, pytest parametrization IDs and teardown, Git merge revert, sorting complexity, Two Sum duplicates and assertion safety.
 
 ## Suggested use
 
