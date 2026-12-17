@@ -170,7 +170,7 @@ D. O(n log n), because every insertion sorts the list again.
 
 ### 9. Two Sum: accepting a one-pass iterable (Multi-select)
 
-A Two Sum implementation is required to accept any iterable of integers, including a generator, and it must not iterate the input more than once. Which design choices support this contract? Select all that apply.
+A Two Sum implementation is required to accept any iterable of integers, including a generator, and process its elements in a single pass without materializing and revisiting the entire input. Which design choices support this contract? Select all that apply.
 
 A. Use a single `for` loop over the iterable.  
 B. Avoid requiring `len(nums)` or indexing such as `nums[i]`.  
