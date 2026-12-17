@@ -22,6 +22,8 @@ Eighteen Python knowledge checks created for the Week 001 curriculum. Each quiz 
 14. [Quiz 14 — Intermediate](quizzes/quiz-14-intermediate.md) — mutable default arguments, abstract properties, shallow-copy aliasing, Vector true division, pytest exception matching and fixture scope, Git reset modes, nested-loop complexity, Two Sum no-solution handling and traceback chaining.
 15. [Quiz 15 — Intermediate](quizzes/quiz-15-intermediate.md) — closure late binding, cooperative multiple inheritance, eager argument evaluation, Vector iteration, pytest xfail and fixture teardown order, Git cherry-pick, sorting plus membership complexity, Two Sum duplicates and assert optimization.
 
+16. [Quiz 16 — Intermediate](quizzes/quiz-16-intermediate.md) — generator finalization, frozen dataclasses, context-manager exception suppression, Vector magnitude, pytest indirect parametrization and conftest discovery, Git rebase continuation, heap complexity, sorted Two Sum and conditional breakpoints.
+
 ## Suggested use
 
 - Attempt each quiz without consulting the answer key.
