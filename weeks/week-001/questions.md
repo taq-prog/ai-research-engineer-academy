@@ -1,6 +1,6 @@
 # Week 001 — Quiz Bank
 
-Eighteen Python knowledge checks created for the Week 001 curriculum. Each quiz contains 10 questions and includes an answer key, explanations and hints.
+Nineteen Python knowledge checks created for the Week 001 curriculum. Each quiz contains 10 questions and includes an answer key, explanations and hints.
 
 ## Quizzes
 
@@ -23,6 +23,8 @@ Eighteen Python knowledge checks created for the Week 001 curriculum. Each quiz 
 15. [Quiz 15 — Intermediate](quizzes/quiz-15-intermediate.md) — closure late binding, cooperative multiple inheritance, eager argument evaluation, Vector iteration, pytest xfail and fixture teardown order, Git cherry-pick, sorting plus membership complexity, Two Sum duplicates and assert optimization.
 
 16. [Quiz 16 — Intermediate](quizzes/quiz-16-intermediate.md) — generator finalization, frozen dataclasses, context-manager exception suppression, Vector magnitude, pytest indirect parametrization and conftest discovery, Git rebase continuation, heap complexity, sorted Two Sum and conditional breakpoints.
+
+17. [Quiz 17 — Intermediate](quizzes/quiz-17-intermediate.md) — dictionary views, inherited property setters, dictionary union, Vector ordering, pytest working-directory and temporary-path fixtures, Git reflog, linked-list search complexity, Two Sum API contracts and logging levels.
 
 ## Suggested use
 
