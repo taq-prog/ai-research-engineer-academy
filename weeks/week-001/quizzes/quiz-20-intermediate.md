@@ -118,7 +118,7 @@ D. It permanently edits the source file containing the patched function.
 **Correct answers: A, B, C**
 
 **Option explanations:**
-- **A — Correct.** set­attr can replace a function, method, constant, or other attribute during a test.
+- **A — Correct.** setattr can replace a function, method, constant, or other attribute during a test.
 - **B — Correct.** The default `raising=True` behavior raises an error if the attribute does not already exist; `raising=False` allows adding it.
 - **C — Correct.** pytest's monkeypatch fixture tracks modifications and restores them when its scope is finalized.
 - **D — Incorrect.** monkeypatch changes runtime objects; it does not rewrite source files on disk.
