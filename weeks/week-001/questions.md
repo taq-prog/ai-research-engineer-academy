@@ -1,6 +1,6 @@
 # Week 001 — Quiz Bank
 
-Twenty-four Python knowledge checks created for the Week 001 curriculum. Each quiz contains 10 questions and includes an answer key, explanations and hints.
+Twenty-five Python knowledge checks created for the Week 001 curriculum. Each quiz contains 10 questions and includes an answer key, explanations and hints.
 
 ## Quizzes
 
@@ -35,6 +35,8 @@ Twenty-four Python knowledge checks created for the Week 001 curriculum. Each qu
 21. [Quiz 21 — Intermediate](quizzes/quiz-21-intermediate.md) — dictionary update order, inherited classmethod binding, assignment-expression scope, Vector __matmul__, pytest capsys and fixture scope, Git revert vs reset, list/set membership complexity, Two Sum distinct-index guarantees and logger propagation.
 
 22. [Quiz 22 — Intermediate](quizzes/quiz-22-intermediate.md) — zip strict length checking, dataclass default_factory, __init_subclass__, Vector unary negation, pytest autouse fixtures and collection hooks, Git stash apply/pop, heap operation complexity, Two Sum bool validation and faulthandler.
+
+23. [Quiz 23 — Intermediate](quizzes/quiz-23-intermediate.md) — singledispatch, Counter.subtract, frozen dataclass nested mutability, Vector truth testing, pytest monkeypatch.context and parametrized fixtures, Git diff whitespace checks, dictionary amortized insertion, Two Sum original-index preservation and tracemalloc.
 
 ## Suggested use
 
