@@ -1,6 +1,6 @@
 # Week 001 — Quiz Bank
 
-Thirty Python knowledge checks created for the Week 001 curriculum. Each quiz contains 10 questions and includes an answer key, explanations and hints.
+Thirty-one Python knowledge checks created for the Week 001 curriculum. Each quiz contains 10 questions and includes an answer key, explanations and hints.
 
 ## Quizzes
 
@@ -47,6 +47,8 @@ Thirty Python knowledge checks created for the Week 001 curriculum. Each quiz co
 27. [Quiz 27 — Intermediate](quizzes/quiz-27-intermediate.md) — typing.Concatenate, cooperative __init_subclass__, threading.Event, Vector __float__, pytest_addoption and skip/xfail semantics, Git pickaxe search, set insertion amortized complexity, lexicographic Two Sum and warnings-as-errors.
 
 28. [Quiz 28 — Intermediate](quizzes/quiz-28-intermediate.md) — typing.Self, __class_getitem__, threading.Condition, Vector __divmod__, pytest caplog and parametrization IDs, Git restore from a commit, dictionary hash collisions, duplicate-heavy Two Sum pair counting and tracemalloc snapshots.
+
+29. [Quiz 29 — Intermediate](quizzes/quiz-29-intermediate.md) — typing.TypeVarTuple, __mro_entries__, threading.Semaphore, Vector __rmatmul__, pytest11 plugin entry points and parametrized fixture scope, Git diff against a commit, list slicing complexity, unique-value Two Sum and gc object inspection.
 
 ## Suggested use
 
