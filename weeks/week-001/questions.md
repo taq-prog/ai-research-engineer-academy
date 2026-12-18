@@ -1,6 +1,6 @@
 # Week 001 — Quiz Bank
 
-Twenty-eight Python knowledge checks created for the Week 001 curriculum. Each quiz contains 10 questions and includes an answer key, explanations and hints.
+Twenty-nine Python knowledge checks created for the Week 001 curriculum. Each quiz contains 10 questions and includes an answer key, explanations and hints.
 
 ## Quizzes
 
@@ -43,6 +43,8 @@ Twenty-eight Python knowledge checks created for the Week 001 curriculum. Each q
 25. [Quiz 25 — Intermediate](quizzes/quiz-25-intermediate.md) — typing.TypeGuard, module __all__, itertools.tee buffering, Vector reflected matrix multiplication, pytest-timeout, warning filters, signed Git commits, set-union complexity, streaming Two Sum and all-thread fault tracebacks.
 
 26. [Quiz 26 — Intermediate](quizzes/quiz-26-intermediate.md) — typing.ParamSpec, circular imports, asyncio cancellation, Vector in-place matrix multiplication, pytest marker selection and fixture finalizers, Git blame, Timsort complexity, Two Sum frequency counting and sys.settrace.
+
+27. [Quiz 27 — Intermediate](quizzes/quiz-27-intermediate.md) — typing.Concatenate, cooperative __init_subclass__, threading.Event, Vector __float__, pytest_addoption and skip/xfail semantics, Git pickaxe search, set insertion amortized complexity, lexicographic Two Sum and warnings-as-errors.
 
 ## Suggested use
 
