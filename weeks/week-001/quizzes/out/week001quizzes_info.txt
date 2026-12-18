@@ -1,6 +1,6 @@
 name=Week 001 Quizzes
-cards=210
+cards=260
 shards=3
 per=100
-source=quiz-01-knowledge-check.md, quiz-02-python-intermediate-basics.md, quiz-03-intermediate.md, quiz-04-intermediate.md, quiz-04-fresh-intermediate.md, quiz-05-intermediate.md, quiz-05-fresh-intermediate.md, quiz-06-intermediate-nov-21.md, quiz-07-intermediate.md, quiz-08-intermediate.md, quiz-09-intermediate.md, quiz-10-intermediate.md, quiz-11-intermediate.md, quiz-12-intermediate.md, quiz-13-intermediate.md, quiz-14-intermediate.md, quiz-15-intermediate.md, quiz-16-intermediate.md, quiz-17-intermediate.md, quiz-18-intermediate.md, quiz-19-intermediate.md
-built=2026-12-18 07:48
+source=quiz-01-knowledge-check.md, quiz-02-python-intermediate-basics.md, quiz-03-intermediate.md, quiz-04-intermediate.md, quiz-04-fresh-intermediate.md, quiz-05-intermediate.md, quiz-05-fresh-intermediate.md, quiz-06-intermediate-nov-21.md, quiz-07-intermediate.md, quiz-08-intermediate.md, quiz-09-intermediate.md, quiz-10-intermediate.md, quiz-11-intermediate.md, quiz-12-intermediate.md, quiz-13-intermediate.md, quiz-14-intermediate.md, quiz-15-intermediate.md, quiz-16-intermediate.md, quiz-17-intermediate.md, quiz-18-intermediate.md, quiz-19-intermediate.md, quiz-20-intermediate.md, quiz-21-intermediate.md, quiz-22-intermediate.md, quiz-23-intermediate.md, quiz-24-intermediate.md
+built=2026-12-18 07:53

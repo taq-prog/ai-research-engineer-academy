@@ -2096,3 +2096,487 @@ A. True
 B. False"	"Answer: A
 - **A — Correct.** breakpoint() calls sys.breakpointhook(); PYTHONBREAKPOINT can configure the hook behavior, including disabling the default debugger entry.
 - **B — Incorrect.** breakpoint() is intentionally configurable rather than hard-wired to one debugger implementation."
+"Python descriptors: __set_name__
+A descriptor defines `__set_name__(self, owner, name)`. When does Python normally call this method?
+A. Every time an instance reads the descriptor attribute.
+B. When the owner class is created, passing the owner class and the attribute's assigned name.
+C. Every time the descriptor receives a value through assignment.
+D. Only when the descriptor is inherited by a subclass."	"Answer: B
+- **A — Incorrect.** Attribute reads are handled by descriptor lookup methods such as __get__, not by __set_name__.
+- **B — Correct.** During class creation, Python calls __set_name__ on descriptors found in the class namespace, providing the owning class and attribute name.
+- **C — Incorrect.** Assignment behavior is handled by __set__ when the descriptor implements it.
+- **D — Incorrect.** The normal automatic call happens when the class containing the descriptor is created; inheritance itself is not the defining trigger."
+"Python semantics: contextvars and async tasks
+Why is `contextvars.ContextVar` often preferable to a module-level global variable for request-specific data in asynchronous code?
+A. Each asyncio task can have its own context value, avoiding accidental sharing through one global variable.
+B. ContextVar automatically makes every operation thread-safe and lock-free.
+C. ContextVar stores values permanently across all requests.
+D. ContextVar prevents coroutine cancellation."	"Answer: A
+- **A — Correct.** Context variables are designed to maintain context-local state across asynchronous execution, so concurrent tasks can observe different values.
+- **B — Incorrect.** ContextVar provides context-local semantics; it is not a general guarantee that arbitrary operations are thread-safe or lock-free.
+- **C — Incorrect.** Context values are associated with execution contexts and can be changed/reset; they are not permanent global storage.
+- **D — Incorrect.** ContextVar does not alter asyncio cancellation behavior."
+"Python async: blocking the event loop
+An async function calls `time.sleep(2)` directly. What is the main problem?
+A. time.sleep automatically yields control to the asyncio event loop.
+B. It blocks the event-loop thread, preventing other tasks on that loop from running during the sleep.
+C. It converts the coroutine into a synchronous function permanently.
+D. It cancels every other task in the event loop."	"Answer: B
+- **A — Incorrect.** time.sleep blocks the calling thread; it does not cooperate with asyncio scheduling.
+- **B — Correct.** While the event-loop thread is blocked, the loop cannot run other tasks. In asynchronous code, use `await asyncio.sleep(2)` when an asynchronous delay is intended.
+- **C — Incorrect.** The function remains a coroutine function; the blocking call only affects its runtime behavior.
+- **D — Incorrect.** Other tasks are delayed, not automatically cancelled."
+"Vector class: scalar multiplication and reflected operations
+A Vector implements `__mul__(self, scalar)` so that `vector * 3` works. Which additional method is normally needed to support `3 * vector` when the left operand's multiplication does not handle the Vector?
+A. `__imul__`
+B. `__rmul__`
+C. `__matmul__`
+D. `__contains__`"	"Answer: B
+- **A — Incorrect.** __imul__ supports in-place multiplication such as `vector *= 3`; it does not define the reflected operation for an integer on the left.
+- **B — Correct.** __rmul__ is the reflected multiplication hook Python may try when the left operand cannot perform the operation with the right operand.
+- **C — Incorrect.** __matmul__ implements the @ operator, commonly used for matrix multiplication or dot-product-like operations.
+- **D — Incorrect.** __contains__ implements membership testing with in."
+"pytest: capturing log records
+A test needs to assert that a warning-level log record was emitted and inspect its message. Which pytest fixture is designed for this?
+A. `capsys`
+B. `caplog`
+C. `tmp_path`
+D. `monkeypatch`"	"Answer: B
+- **A — Incorrect.** capsys captures writes to standard output and standard error, not structured logging records.
+- **B — Correct.** caplog captures log records and exposes information such as their levels and messages for assertions.
+- **C — Incorrect.** tmp_path provides a temporary filesystem directory.
+- **D — Incorrect.** monkeypatch temporarily changes attributes, environment variables, mappings, or the working directory."
+"pytest: monkeypatching attributes
+Which statements about pytest's `monkeypatch.setattr` are correct? Select all that apply.
+A. It can temporarily replace an attribute on an object or module.
+B. By default, it checks that the target attribute exists before replacing it.
+C. Its changes are automatically undone by the fixture after the test or fixture scope finishes.
+D. It permanently edits the source file containing the patched function."	"Answer: A, B, C
+- **A — Correct.** setattr can replace a function, method, constant, or other attribute during a test.
+- **B — Correct.** The default `raising=True` behavior raises an error if the attribute does not already exist; `raising=False` allows adding it.
+- **C — Correct.** pytest's monkeypatch fixture tracks modifications and restores them when its scope is finalized.
+- **D — Incorrect.** monkeypatch changes runtime objects; it does not rewrite source files on disk."
+"Git workflow: previewing destructive cleanup
+Running `git clean -nd` previews which untracked directories and files would be removed, without deleting them.
+A. True
+B. False"	"Answer: A
+- **A — Correct.** The `-n` option is a dry run, and `-d` includes untracked directories in the preview.
+- **B — Incorrect.** The command does not perform the cleanup because it is explicitly running in dry-run mode."
+"Big O: choosing a queue data structure
+A program repeatedly appends items to the right side of a queue and removes items from the left. Which standard-library data structure provides approximately O(1) append and popleft operations?
+A. A Python list using append and pop(0).
+B. collections.deque using append and popleft.
+C. A sorted list using bisect.insort and pop(0).
+D. A tuple using concatenation and slicing."	"Answer: B
+- **A — Incorrect.** list.append is amortized O(1), but pop(0) shifts the remaining elements and costs O(n).
+- **B — Correct.** collections.deque is designed for efficient operations at both ends; append and popleft are approximately O(1).
+- **C — Incorrect.** Maintaining sorted order with insertion can require O(n) element movement, and front removal from a list is also O(n).
+- **D — Incorrect.** Tuples are immutable, so repeated concatenation and slicing create new tuples and copy references."
+"Two Sum: returning all unique value pairs
+A function is specified to return all unique value pairs that sum to a target, rather than a single pair of indices. The input may contain duplicate values, and output pairs should not be repeated in reverse order. Which design choices help satisfy this contract? Select all that apply.
+A. Normalize each pair into a consistent order before adding it to a set of results.
+B. Use a set of result pairs to remove duplicate value-pair outputs.
+C. Return immediately after finding the first valid pair.
+D. Define explicitly whether pairs represent values or original indices, because these are different API contracts."	"Answer: A, B, D
+- **A — Correct.** A consistent representation such as `(min(x, y), max(x, y))` prevents both `(x, y)` and `(y, x)` from appearing as separate results.
+- **B — Correct.** A set can deduplicate normalized pairs when the output contract is about unique value pairs.
+- **C — Incorrect.** An immediate return implements a one-pair contract, not a requirement to collect all unique pairs.
+- **D — Correct.** Returning unique value pairs is not the same as returning all matching original index pairs; the API must state which is required."
+"Debugging: asyncio task groups
+In Python's `asyncio.TaskGroup`, leaving the context manager normally waits for its child tasks to finish; if a child task fails with an exception, the task group cancels remaining tasks and reports the failure when the group exits.
+A. True
+B. False"	"Answer: A
+- **A — Correct.** TaskGroup provides structured concurrency: child tasks are scoped to the context, and failures trigger cancellation of remaining tasks followed by exception reporting at exit.
+- **B — Incorrect.** The described behavior is the central failure-handling model of asyncio.TaskGroup."
+"Python semantics: dictionary insertion order after updating a key
+Given this code, what is the order of the keys printed?
+data = {""alpha"": 1, ""beta"": 2, ""gamma"": 3}
+data[""beta""] = 20
+print(list(data))
+A. [""alpha"", ""gamma"", ""beta""]
+B. [""beta"", ""alpha"", ""gamma""]
+C. [""alpha"", ""beta"", ""gamma""]
+D. The order is not guaranteed."	"Answer: C
+- **A — Incorrect.** Updating an existing key does not remove and reinsert it at the end.
+- **B — Incorrect.** Reassigning a value does not move the key to the beginning.
+- **C — Correct.** Dictionaries preserve insertion order; assigning a new value to an existing key leaves its position unchanged.
+- **D — Incorrect.** In modern Python, insertion order is a language guarantee, not merely an implementation detail."
+"OOP: classmethod inheritance and cls
+Consider the following classes:
+class Base:
+@classmethod
+def identify(cls):
+return cls.__name__
+class Child(Base):
+pass
+What does `Child.identify()` return?
+A. ""Base""
+B. ""Child""
+C. None
+D. It raises TypeError because Child does not override identify."	"Answer: B
+- **A — Incorrect.** A classmethod receives the class through which it was called, not necessarily the class where it was originally defined.
+- **B — Correct.** Calling the inherited classmethod through Child binds cls to Child, so cls.__name__ is ""Child"".
+- **C — Incorrect.** The method explicitly returns the class name.
+- **D — Incorrect.** Classmethods are inherited like other methods and can be called by subclasses."
+"Python semantics: assignment expressions in comprehensions
+What is the value of `last` after this code runs at module level?
+squares = [last := x * x for x in values]
+print(last)
+A. 1
+B. 4
+C. 9
+D. NameError, because assignment-expression targets in comprehensions are always local to the comprehension."	"Answer: C
+- **A — Incorrect.** This is the value assigned during the first iteration, not the final one.
+- **B — Incorrect.** This is the value assigned during the second iteration.
+- **C — Correct.** The assignment expression updates last on each iteration; after the comprehension completes, it retains the last assigned value, 9.
+- **D — Incorrect.** Unlike the comprehension's iteration variable, a walrus target in a comprehension binds in the containing scope, subject to the language's restrictions."
+"Vector class: matrix multiplication operator
+A Vector class uses the `@` operator to calculate the dot product of two vectors. Which special method implements this operator?
+A. `__mul__`
+B. `__matmul__`
+C. `__pow__`
+D. `__mod__`"	"Answer: B
+- **A — Incorrect.** __mul__ implements the * operator, commonly used for scalar or element-wise multiplication depending on the class design.
+- **B — Correct.** __matmul__ implements the @ operator, which is commonly used for matrix multiplication and can be defined as a vector dot product in a custom Vector class.
+- **C — Incorrect.** __pow__ implements exponentiation with **.
+- **D — Incorrect.** __mod__ implements the modulo operator %."
+"pytest: capturing standard output and error
+A test needs to inspect text written by a function using `print()` and also verify output written to standard error. Which built-in pytest fixture is appropriate?
+A. `caplog`
+B. `capsys`
+C. `tmp_path`
+D. `request`"	"Answer: B
+- **A — Incorrect.** caplog captures logging records, not ordinary stdout/stderr writes.
+- **B — Correct.** capsys captures writes to standard output and standard error and exposes them through readouterr().
+- **C — Incorrect.** tmp_path provides a temporary directory for filesystem tests.
+- **D — Incorrect.** request provides information about the requesting test or fixture context."
+"pytest: fixture scope and shared mutable state
+A fixture is declared with `scope=""module""` and returns a mutable list. Which statements are correct? Select all that apply.
+A. Tests in the same module that request the fixture may receive the same list instance.
+B. Mutations made by one test can affect another test that uses the same fixture instance.
+C. pytest automatically deep-copies the returned list for every test.
+D. A function-scoped fixture would normally create a fresh fixture result for each test that requests it."	"Answer: A, B, D
+- **A — Correct.** A module-scoped fixture is cached within its scope, so requesting tests in that module share the fixture result.
+- **B — Correct.** Because the returned object is mutable and shared, a test can leave state that influences later tests.
+- **C — Incorrect.** pytest does not automatically deep-copy fixture return values.
+- **D — Correct.** Function scope gives each test its own fixture setup/result, which is often safer for mutable test data."
+"Git workflow: reset versus revert
+If a commit has already been pushed to a shared branch and you want to undo its changes without rewriting the branch's existing history, `git revert` is generally the safer choice than `git reset`.
+A. True
+B. False"	"Answer: A
+- **A — Correct.** git revert creates a new commit that applies the inverse of an earlier commit, preserving the existing shared history.
+- **B — Incorrect.** git reset moves a branch reference and can rewrite the history expected by collaborators, especially when followed by a force push."
+"Big O: membership testing in list versus set
+You need to perform many membership checks against a collection of n distinct hashable values. Which statement best describes the typical average-case complexity?
+A. Both list and set membership are O(1).
+B. List membership is O(log n), while set membership is O(n).
+C. List membership is O(n), while set membership is O(1) on average.
+D. Both list and set membership are O(log n)."	"Answer: C
+- **A — Incorrect.** A list generally scans elements until it finds a match or reaches the end.
+- **B — Incorrect.** An ordinary list is not binary-searched, and set membership is typically constant-time on average.
+- **C — Correct.** List membership requires a linear scan in the worst case; hash-based set membership is O(1) on average, though collisions can affect worst-case behavior.
+- **D — Incorrect.** Neither operation has logarithmic average complexity under the stated ordinary usage."
+"Two Sum: avoiding reuse of the same element
+For the input `[4, 3]` and target `8`, a Two Sum function must return no solution because one input element cannot be used twice. Which implementation choices help enforce this rule in a one-pass hash-map solution? Select all that apply.
+A. Check whether the complement is already in the map before inserting the current element.
+B. Store only elements from earlier iterations in the lookup map.
+C. Insert the current element first, then immediately check for its complement, without checking indices.
+D. Store the original index with each previously seen value."	"Answer: A, B, D
+- **A — Correct.** Searching before inserting ensures the current element cannot match itself through the entry being processed.
+- **B — Correct.** The map represents only prior elements, so a match necessarily uses a different input position.
+- **C — Incorrect.** Inserting first can allow an element to match itself when the target is twice its value.
+- **D — Correct.** Keeping indices makes it possible to return the actual pair of distinct positions, not just the values."
+"Debugging: Python logging propagation
+A logger with `propagate = False` does not pass its records to ancestor loggers' handlers.
+A. True
+B. False"	"Answer: A
+- **A — Correct.** Disabling propagation stops records from being passed up the logger hierarchy to ancestor handlers.
+- **B — Incorrect.** With propagation enabled (the usual default), records can be passed to handlers attached to ancestor loggers."
+"Python built-ins: zip with strict length checking
+What happens when this code runs in Python 3.10 or later?
+pairs = list(zip([1, 2, 3], [""a"", ""b""], strict=True))
+A. It returns [(1, ""a""), (2, ""b"")] and silently ignores the extra item.
+B. It returns [(1, ""a""), (2, ""b""), (3, None)].
+C. It raises ValueError because the iterables have different lengths.
+D. It raises TypeError because strict=True is not supported by zip."	"Answer: C
+- **A — Incorrect.** Ordinary zip stops when the shortest iterable is exhausted, but strict=True changes this behavior by detecting unequal lengths.
+- **B — Incorrect.** zip does not pad missing values with None; itertools.zip_longest is designed for padding behavior.
+- **C — Correct.** With strict=True, zip raises ValueError if the input iterables do not all have the same length.
+- **D — Incorrect.** The strict parameter was added to the built-in zip in Python 3.10."
+"Dataclasses: mutable defaults and default_factory
+You want every instance of this dataclass to receive its own empty list. Which declaration is correct?
+from dataclasses import dataclass, field
+@dataclass
+class Batch:
+items: list[int] = field(???)
+A. `default=[]`
+B. `default_factory=list`
+C. `default_factory=lambda: None`
+D. `init=False`"	"Answer: B
+- **A — Incorrect.** A shared mutable default is unsafe and dataclasses reject many unhashable mutable defaults to prevent this common bug.
+- **B — Correct.** default_factory is called for each new instance, producing a fresh list each time.
+- **C — Incorrect.** This creates None rather than an empty list, so it does not satisfy the field's intended value.
+- **D — Incorrect.** init=False controls whether the field appears as a parameter in the generated initializer; it does not create a fresh list."
+"OOP: customizing subclass creation with __init_subclass__
+When is a base class's `__init_subclass__` method normally called?
+A. Whenever an instance of a subclass is initialized.
+B. When a new subclass is created.
+C. Every time a subclass method is overridden.
+D. Only when the subclass is decorated with @dataclass."	"Answer: B
+- **A — Incorrect.** Instance initialization is handled by __init__, not __init_subclass__.
+- **B — Correct.** Python invokes __init_subclass__ on the parent class as part of creating a subclass, allowing a base class to validate or register subclasses.
+- **C — Incorrect.** Overriding an individual method does not itself trigger this hook.
+- **D — Incorrect.** The hook is part of Python's class creation protocol and does not require dataclasses."
+"Vector class: unary negation
+A Vector should support the expression `-vector` by returning a new Vector whose components are the negatives of the original components. Which special method should be implemented?
+A. `__sub__`
+B. `__neg__`
+C. `__invert__`
+D. `__abs__`"	"Answer: B
+- **A — Incorrect.** __sub__ implements binary subtraction such as vector_a - vector_b.
+- **B — Correct.** __neg__ implements unary negation with the - operator.
+- **C — Incorrect.** __invert__ implements the bitwise inversion operator ~.
+- **D — Incorrect.** __abs__ implements abs(vector), commonly used for a magnitude or absolute-value operation."
+"pytest: automatically using a fixture
+A fixture should run for every test in a module even when individual test functions do not list it as an argument. Which fixture option is intended for this?
+A. `autouse=True`
+B. `scope=""session""`
+C. `params=[]`
+D. `name=""automatic""`"	"Answer: A
+- **A — Correct.** An autouse fixture is requested automatically for tests within its applicable scope, without being named as a test parameter.
+- **B — Incorrect.** Scope controls fixture lifetime and caching, not whether tests request it automatically.
+- **C — Incorrect.** params enables parametrization of a fixture; it does not make the fixture automatically active.
+- **D — Incorrect.** name changes the fixture's registered name, not its automatic-use behavior."
+"pytest: collection hooks
+A team wants to customize the list of tests after pytest has collected them, for example by reordering or deselecting items. Which statements are correct? Select all that apply.
+A. The `pytest_collection_modifyitems` hook can inspect and modify the collected test items.
+B. The hook is called before test collection begins.
+C. A conftest.py file can define this hook for the directory tree where it applies.
+D. The hook is a normal test fixture and must be requested as a function argument."	"Answer: A, C
+- **A — Correct.** pytest_collection_modifyitems receives the session and collected items, and plugins can modify the item list.
+- **B — Incorrect.** The hook runs after collection has produced the items, as its name indicates.
+- **C — Correct.** conftest.py can provide local pytest hooks and fixtures for tests under its directory.
+- **D — Incorrect.** It is a pytest hook specification, not a fixture injected into test functions."
+"Git workflow: git stash apply versus pop
+After successfully applying a stash with `git stash apply`, the stash entry normally remains in the stash list; `git stash pop` applies the changes and removes the entry if the application succeeds.
+A. True
+B. False"	"Answer: A
+- **A — Correct.** apply leaves the stash entry available for reuse; pop combines applying with dropping the entry after a successful application.
+- **B — Incorrect.** The distinction between retaining and dropping the stash entry is the key difference between these commands."
+"Big O: binary heap operations
+A program maintains a min-heap with n elements using Python's heapq module. What is the typical time complexity of one `heappush` or one `heappop` operation?
+A. O(1) for both operations.
+B. O(log n) for both operations.
+C. O(n) for both operations.
+D. O(n log n) for both operations."	"Answer: B
+- **A — Incorrect.** Each operation may need to move an element along the heap's height to restore the heap invariant.
+- **B — Correct.** A binary heap has height O(log n), and insertion or removal requires at most a path proportional to that height.
+- **C — Incorrect.** A heap does not scan all elements for each insertion or root removal.
+- **D — Incorrect.** O(n log n) is the typical complexity of building a sorted result by repeated heap operations, not one operation."
+"Two Sum: validating integer inputs
+An API contract says that Two Sum accepts integers but explicitly excludes booleans. In Python, `bool` is a subclass of `int`. Which validation approaches correctly reject booleans while accepting ordinary integers? Select all that apply.
+A. Use `type(value) is int`.
+B. Use `isinstance(value, int)` alone.
+C. Use `isinstance(value, int) and not isinstance(value, bool)`.
+D. Use `value == int(value)`."	"Answer: A, C
+- **A — Correct.** Exact type comparison accepts int instances but rejects bool values, whose exact type is bool.
+- **B — Incorrect.** isinstance(True, int) is True because bool inherits from int.
+- **C — Correct.** This explicitly accepts integers while excluding booleans.
+- **D — Incorrect.** Equality with int(value) is not a reliable type check; values of other types can compare equal to their integer conversion."
+"Debugging: enabling Python fault handling
+Python's `faulthandler` module can help diagnose certain fatal errors, such as segmentation faults, by dumping Python tracebacks.
+A. True
+B. False"	"Answer: A
+- **A — Correct.** faulthandler can dump tracebacks for faults such as SIGSEGV and can be enabled programmatically or with the PYTHONFAULTHANDLER environment variable.
+- **B — Incorrect.** The module is specifically designed to provide traceback information when the interpreter encounters certain fatal faults."
+"Python functions: functools.singledispatch
+A function is decorated with `@functools.singledispatch`, and implementations are registered for `int` and `str`. Which argument determines which registered implementation is selected?
+A. The return type of the function.
+B. The type of the first positional argument.
+C. The type of every positional argument combined.
+D. The name of the calling function."	"Answer: B
+- **A — Incorrect.** Dispatch happens before the implementation runs, so the return type is not available for selecting the implementation.
+- **B — Correct.** singledispatch selects an implementation based on the type of the first argument.
+- **C — Incorrect.** Dispatch is based on the first argument only; generic dispatch across multiple arguments is not what singledispatch provides.
+- **D — Incorrect.** The caller's name does not participate in dispatch."
+"Python collections: Counter.subtract
+What is the key difference between `Counter.subtract(other)` and `counter - other`?
+A. subtract mutates the Counter and can retain zero or negative counts; the binary subtraction operator returns a new Counter containing only positive results.
+B. subtract always returns a new Counter, while the binary operator mutates the original.
+C. Both operations mutate the original Counter and remove negative counts.
+D. subtract can only be used when both Counters have identical keys."	"Answer: A
+- **A — Correct.** Counter.subtract updates the current object and allows counts to become zero or negative. Counter subtraction creates a new Counter and discards non-positive results.
+- **B — Incorrect.** This reverses the mutation behavior of the method and operator.
+- **C — Incorrect.** The two operations differ in mutation and in how non-positive counts are handled.
+- **D — Incorrect.** Counters can be subtracted even when their key sets differ; missing counts are treated as zero."
+"Python runtime: shallow immutability of frozen dataclasses
+Consider this code:
+from dataclasses import dataclass
+@dataclass(frozen=True)
+class Settings:
+tags: list[str]
+config = Settings(tags=[""stable""])
+config.tags.append(""beta"")
+What happens when the final line executes?
+A. It raises FrozenInstanceError because every object reachable from a frozen dataclass is immutable.
+B. It succeeds and mutates the list stored in the frozen instance.
+C. It creates a new Settings instance automatically.
+D. It raises TypeError because lists cannot be fields of frozen dataclasses."	"Answer: B
+- **A — Incorrect.** frozen prevents normal reassignment of dataclass attributes; it does not recursively freeze mutable objects referenced by those attributes.
+- **B — Correct.** The tags attribute still refers to a mutable list, and calling append mutates that list without assigning a new value to config.tags.
+- **C — Incorrect.** Mutating the list does not create or replace the Settings instance.
+- **D — Incorrect.** A frozen dataclass can hold a list; the frozen guarantee is shallow rather than deep."
+"Vector class: truth-value testing
+A Vector should be considered false only when all its components are zero. Which special method is the direct protocol for defining its truth value in an expression such as `if vector:`?
+A. `__len__` only, regardless of whether the Vector has nonzero components.
+B. `__bool__`
+C. `__contains__`
+D. `__index__`"	"Answer: B
+- **A — Incorrect.** If __bool__ is absent, Python may use __len__ as a fallback, but length normally describes the number of components, not whether all values are zero.
+- **B — Correct.** __bool__ directly defines truth-value testing and should return True or False according to the Vector's chosen semantics.
+- **C — Incorrect.** __contains__ defines membership testing with in.
+- **D — Incorrect.** __index__ supports integer-index contexts such as slicing and certain built-ins."
+"pytest: temporarily limiting monkeypatch lifetime
+A test needs to patch two attributes only within a small section of the test, then restore them before the test continues. Which pytest feature is designed to create a nested patching scope?
+A. `monkeypatch.context()`
+B. `pytest.fixture(scope=""session"")`
+C. `pytest.mark.parametrize()`
+D. `tmp_path_factory.mktemp()`"	"Answer: A
+- **A — Correct.** monkeypatch.context() creates a context manager whose patches are undone when that context exits, allowing a shorter lifetime than the whole test.
+- **B — Incorrect.** Fixture scope controls fixture caching and lifetime; it does not create a nested monkeypatch lifetime.
+- **C — Incorrect.** parametrize creates multiple test cases from parameter sets.
+- **D — Incorrect.** tmp_path_factory creates temporary directories, not scoped attribute patches."
+"pytest: parametrizing fixtures
+Which statements about a parametrized pytest fixture are correct? Select all that apply.
+A. The fixture can declare a `params` sequence, causing pytest to run dependent tests for each parameter.
+B. The current parameter can be accessed through the `request.param` attribute inside the fixture.
+C. Every test using the fixture is guaranteed to run only once, regardless of the number of parameters.
+D. Fixture parametrization can be useful for running the same test logic against several implementations or configurations."	"Answer: A, B, D
+- **A — Correct.** A fixture's params argument tells pytest to create a test variation for each supplied parameter.
+- **B — Correct.** The fixture can read the active parameter from request.param.
+- **C — Incorrect.** Tests that depend on a parametrized fixture are normally executed for each parameter value.
+- **D — Correct.** This is a common way to reuse one test suite across different backends, settings, or implementations."
+"Git workflow: checking whitespace errors
+The command `git diff --check` can report whitespace errors such as trailing whitespace in the diff, without modifying the working tree.
+A. True
+B. False"	"Answer: A
+- **A — Correct.** git diff --check checks the diff for whitespace problems and reports them; it does not edit the files.
+- **B — Incorrect.** The command is a diagnostic check, not a formatting or cleanup operation."
+"Big O: dictionary insertion and amortized complexity
+For a Python dictionary, what best describes the average amortized time complexity of inserting one new key-value pair?
+A. O(n) for every insertion because the dictionary may resize.
+B. O(1) amortized, although an individual resize can take O(n).
+C. O(log n) amortized because dictionaries are balanced trees.
+D. O(n log n) because each insertion sorts the keys."	"Answer: B
+- **A — Incorrect.** Some insertions trigger resizing, but not every insertion pays the full resizing cost.
+- **B — Correct.** Dictionary insertion is expected O(1) amortized; occasional resizing can cost O(n), spread across many operations.
+- **C — Incorrect.** Python dictionaries are hash tables, not balanced search trees.
+- **D — Incorrect.** Insertion does not sort dictionary keys."
+"Two Sum: sorted input and original indices
+A Two Sum API receives a sorted list of integers but must return the original indices in the caller's input, using zero-based indexing. Which approaches can preserve the correct index contract? Select all that apply.
+A. Keep each value paired with its original index before sorting, then use the two-pointer scan on those pairs.
+B. Use two pointers on the sorted values and return their sorted positions as if they were original indices.
+C. If the input is guaranteed to already be sorted and is not copied or rearranged, the two-pointer positions are also the original indices.
+D. Return the values instead of indices without changing the documented API contract."	"Answer: A, C
+- **A — Correct.** Carrying original indices alongside values preserves the mapping even if the implementation sorts or rearranges the pairs.
+- **B — Incorrect.** Sorted positions do not necessarily correspond to original positions after sorting; returning them can violate the API contract.
+- **C — Correct.** If the caller's input is already sorted and the algorithm scans it without rearranging it, the positions found by the two pointers are the original indices.
+- **D — Incorrect.** Returning values changes the API's specified output type and meaning."
+"Debugging: tracing Python memory allocations
+Python's `tracemalloc` module can trace memory allocations made by Python and help compare allocation snapshots to investigate where memory usage grows.
+A. True
+B. False"	"Answer: A
+- **A — Correct.** tracemalloc records allocation tracebacks and supports snapshots that can be compared to identify sources of increased traced memory.
+- **B — Incorrect.** The module is specifically provided for tracing and analyzing Python memory allocations; it is not a general profiler for every native allocation made by external libraries."
+"Python exceptions: handling ExceptionGroup with except*
+In Python 3.11+, what is the purpose of an `except*` clause?
+A. It catches only exceptions raised by generator functions.
+B. It handles matching members of an ExceptionGroup, allowing different exception types in the group to be handled separately.
+C. It catches every exception and suppresses it automatically.
+D. It is a shorthand for catching BaseException."	"Answer: B
+- **A — Incorrect.** Generator functions do not define the purpose of except*.
+- **B — Correct.** except* is designed for exception groups. Matching exceptions are handled as a subgroup, while unmatched exceptions can continue propagating.
+- **C — Incorrect.** Exceptions are not automatically suppressed; the handler must handle them, and unhandled members may still propagate.
+- **D — Incorrect.** It is not a general replacement for except BaseException."
+"Python context management: dynamic resource stacks
+A function opens a variable number of files based on runtime input. The number of files is not known when the function is written. Which standard-library tool is especially suitable for managing all of these context managers and ensuring they are closed on exit?
+A. `contextlib.ExitStack`
+B. `contextlib.nullcontext` only
+C. `itertools.chain`
+D. `functools.reduce`"	"Answer: A
+- **A — Correct.** ExitStack lets code enter context managers dynamically and unwinds them in reverse order when the stack exits, including during exception handling.
+- **B — Incorrect.** nullcontext provides a no-op context manager; it does not manage a dynamic collection of resources.
+- **C — Incorrect.** chain combines iterables and has no resource-lifecycle behavior.
+- **D — Incorrect.** reduce combines values using a function; it does not manage context-manager cleanup."
+"Python dictionaries: the __missing__ hook
+A subclass of dict defines `__missing__(self, key)`. When is this method called by the built-in dictionary lookup protocol?
+A. Whenever an existing key is read.
+B. When a key is absent and it is accessed using subscription syntax, such as `mapping[key]`.
+C. Whenever a key is inserted with assignment syntax.
+D. When `mapping.get(key)` is called for a missing key."	"Answer: B
+- **A — Incorrect.** Existing keys are found through the normal lookup path, so __missing__ is not called.
+- **B — Correct.** A dict subclass can customize missing-key behavior through __missing__, which is invoked for a missing key during subscription lookup.
+- **C — Incorrect.** Assignment uses the mapping's mutation behavior, not the missing-key lookup hook.
+- **D — Incorrect.** dict.get does not invoke __missing__; it returns its default when the key is absent."
+"Vector class: custom formatting
+A Vector should support format specifications such as `format(vector, "".2f"")` and `f""{vector:.2f}""`. Which special method should define this behavior?
+A. `__repr__`
+B. `__format__`
+C. `__str__`
+D. `__bytes__`"	"Answer: B
+- **A — Incorrect.** __repr__ provides the developer-oriented representation and is not the protocol for interpreting a format specification.
+- **B — Correct.** __format__ receives the format specification string and controls how the object is formatted by format() and formatted string literals.
+- **C — Incorrect.** __str__ provides a general human-readable string but does not receive the format specification.
+- **D — Incorrect.** __bytes__ supports conversion to a bytes representation."
+"pytest: generating parameters during collection
+A project needs to generate test parameters dynamically during collection, based on configuration or command-line options. Which pytest hook is designed for this purpose?
+A. `pytest_generate_tests`
+B. `pytest_runtest_teardown`
+C. `pytest_sessionfinish`
+D. `pytest_assertrepr_compare`"	"Answer: A
+- **A — Correct.** pytest_generate_tests can call metafunc.parametrize during collection to add parameter sets dynamically.
+- **B — Incorrect.** This hook runs during teardown after a test has executed.
+- **C — Incorrect.** This hook runs near the end of the test session.
+- **D — Incorrect.** This hook customizes assertion comparison representations; it does not generate test cases."
+"pytest: rerunning previously failing tests
+Which statements about pytest's `--lf` and `--ff` options are correct? Select all that apply.
+A. `--lf` runs tests that failed in the previous test session, based on pytest's cache data.
+B. `--ff` runs previously failing tests first, then runs the remaining tests.
+C. Both options permanently delete passing tests from the test suite.
+D. These options can be useful when iterating on a bug fix, but they do not replace a full test run before delivery."	"Answer: A, B, D
+- **A — Correct.** --lf means last-failed and selects tests recorded as failing in the cache.
+- **B — Correct.** --ff means failed-first: previously failing tests are prioritized, and the other tests are still run afterward.
+- **C — Incorrect.** These options affect test selection and ordering for a run; they do not remove tests from the suite.
+- **D — Correct.** They shorten feedback loops, but a full run is still important to detect regressions elsewhere."
+"Git: moving a sequence of commits onto another base
+The command `git rebase --onto NEW_BASE OLD_BASE BRANCH` can replay the commits reachable from BRANCH but not from OLD_BASE onto NEW_BASE.
+A. True
+B. False"	"Answer: A
+- **A — Correct.** --onto explicitly separates the new base from the upstream boundary used to determine which commits are replayed.
+- **B — Incorrect.** The command is specifically designed for this kind of selective rebase operation."
+"Big O: building a heap efficiently
+Given an ordinary Python list of n values, what is the time complexity of calling `heapq.heapify(values)` to transform the list into a heap in place?
+A. O(1)
+B. O(log n)
+C. O(n)
+D. O(n log n)"	"Answer: C
+- **A — Incorrect.** The operation must establish the heap invariant across the input elements.
+- **B — Incorrect.** O(log n) describes the height-related cost of an individual heap push or pop, not heapifying an entire list.
+- **C — Correct.** Bottom-up heap construction is O(n), which is more efficient than inserting all n elements one by one with heappush, which is O(n log n).
+- **D — Incorrect.** This is the bound for repeated insertion, not the optimal bottom-up heapify operation."
+"Two Sum: counting index pairs
+An API receives a list of integers and a target. It must return the number of distinct index pairs `(i, j)` such that `i < j` and `nums[i] + nums[j] == target`. Every pair of indices counts separately, even if the values are equal. Which statements are correct? Select all that apply.
+A. For `nums = [3, 3, 3]` and target `6`, the answer is 3.
+B. For `nums = [3, 3, 3]` and target `6`, the answer is 1 because all values are equal.
+C. A one-pass frequency-map approach can count pairs by adding the number of previously seen complements before incrementing the current value's frequency.
+D. A correct implementation may count the same pair twice by processing both `(i, j)` and `(j, i)`."	"Answer: A, C
+- **A — Correct.** The three valid index pairs are (0, 1), (0, 2), and (1, 2).
+- **B — Incorrect.** The contract counts index pairs, not unique value combinations.
+- **C — Correct.** At each position, the frequency of target minus the current value equals the number of earlier indices that form valid pairs with it. Updating afterward prevents pairing an element with itself.
+- **D — Incorrect.** Requiring the complement to come from previously seen elements counts each valid pair once, not in both orders."
+"Debugging: inspecting an exception after it has been raised
+Python's `pdb.post_mortem()` can start a debugger using the traceback from an exception that has already occurred, allowing inspection of the failing stack frames.
+A. True
+B. False"	"Answer: A
+- **A — Correct.** post_mortem accepts a traceback (or uses the current exception traceback when available) and opens the debugger at the point of failure.
+- **B — Incorrect.** This is precisely one of the intended uses of pdb.post_mortem."
