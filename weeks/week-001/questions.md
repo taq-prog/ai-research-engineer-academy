@@ -1,6 +1,6 @@
 # Week 001 — Quiz Bank
 
-Twenty-two Python knowledge checks created for the Week 001 curriculum. Each quiz contains 10 questions and includes an answer key, explanations and hints.
+Twenty-three Python knowledge checks created for the Week 001 curriculum. Each quiz contains 10 questions and includes an answer key, explanations and hints.
 
 ## Quizzes
 
@@ -31,6 +31,8 @@ Twenty-two Python knowledge checks created for the Week 001 curriculum. Each qui
 19. [Quiz 19 — Intermediate](quizzes/quiz-19-intermediate.md) — exception-target cleanup, __getattr__/__getattribute__, typing.Protocol, Vector rounding, pytest.importorskip/usefixtures, Git force-with-lease, bisect plus list insertion complexity, iterable-compatible Two Sum and breakpoint configuration.
 
 20. [Quiz 20 — Intermediate](quizzes/quiz-20-intermediate.md) — descriptor __set_name__, ContextVar, asyncio blocking and TaskGroup, Vector reflected multiplication, pytest caplog/monkeypatch, Git clean dry run, deque complexity and Two Sum unique value pairs.
+
+21. [Quiz 21 — Intermediate](quizzes/quiz-21-intermediate.md) — dictionary update order, inherited classmethod binding, assignment-expression scope, Vector __matmul__, pytest capsys and fixture scope, Git revert vs reset, list/set membership complexity, Two Sum distinct-index guarantees and logger propagation.
 
 ## Suggested use
 
