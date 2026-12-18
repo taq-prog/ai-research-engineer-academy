@@ -1,6 +1,0 @@
-name=Week 001 Quizzes
-cards=40
-shards=1
-per=100
-source=quiz-01-knowledge-check.md, quiz-02-python-intermediate-basics.md, quiz-03-intermediate.md, quiz-04-intermediate.md
-built=2026-12-11 11:56

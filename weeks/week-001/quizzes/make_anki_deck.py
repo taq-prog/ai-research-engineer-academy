@@ -15,7 +15,11 @@ import csv, glob, html, os, re, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = 'Week 001 Quizzes'              # the deck name shown on the reader
-PREFIX = ''.join(c for c in NAME.title() if c.isalnum())[:16]
+# The prefix names the deck's files on the reader, and the app keeps the study progress in files
+# named after the same prefix (<prefix>_st.txt, <prefix>_p000.txt). The reader takes file names
+# of a-z 0-9 . _ - only: a capital in the prefix makes it refuse those files, so the deck is
+# studied from the first card again every day. Hence lower case, letters and digits only.
+PREFIX = re.sub(r'[^a-z0-9]', '', NAME.lower())[:16] or 'deck'
 PER_SHARD = 200                        # like the app's converter: reads whole files only
 MAX_CHARS = 800                        # longest side of a card
 
@@ -45,11 +49,88 @@ def cut(s, n):
 
 
 # --- the quizzes
-def parse(path):
-    data = open(path, encoding='utf-8').read()
-    if '## Answer Key' not in data:
+#
+# Three layouts are in use, so every quiz is read by the one that fits it:
+#   A) "### N. Question" blocks and one "## Answer Key and Explanations" table at the end
+#      (quiz-01 … quiz-04-intermediate);
+#   B) "### N. Question" blocks that carry their own "**Correct answer: X**", with a short
+#      "## Answer key" table at the end (quiz-05-fresh … quiz-19);
+#   C) "## Question N — Title" blocks with "**Correct answer: X**" and a short table
+#      (quiz-04-fresh, quiz-05-intermediate, quiz-06 … quiz-09).
+# B and C share the inline answer; only the question marker and the title line differ.
+ANSWER_KEY_RE = re.compile(r'^## Answer Key\b.*$', re.M)
+ANSWER_KEY_ANY_RE = re.compile(r'^## Answer key\s*$', re.M | re.I)
+CODE_FENCE_RE = re.compile(r'^\s*(```|~~~)')
+
+
+def _split_answer_key(data, path):
+    """(body, key): the questions and the trailing answer-key table. The table may be titled
+    "## Answer Key and Explanations" (A) or "## Answer key" (B, C)."""
+    m = ANSWER_KEY_RE.search(data) or ANSWER_KEY_ANY_RE.search(data)
+    if not m:
         raise SystemExit(f'{path}: expected an "## Answer Key" section')
-    body, key = data.split('## Answer Key', 1)
+    return data[:m.start()], data[m.end():]
+
+
+def _key_rows(key):
+    """{number: (letters, explanation)} from the answer-key table: '| N | B | … |'."""
+    ans = {}
+    for num, letters, expl in re.findall(r'^\|\s*(\d+)\s*\|\s*([^|]*?)\s*\|\s*([^|]*?)\s*\|', key, flags=re.M):
+        ans[int(num)] = (letters.strip(), expl.strip())
+    return ans
+
+
+def _question_lines(block):
+    """The question text: its lines, without code fences and the '---' separators."""
+    lines = []
+    for l in block.split('\n'):
+        s = l.rstrip()
+        if CODE_FENCE_RE.match(s) or s.strip() == '---':
+            continue
+        if s.strip():
+            lines.append(s.strip())
+    return lines
+
+
+def parse_inline(path, data):
+    """Layouts B and C: each question carries '**Correct answer: X**' and its option
+    explanations; the trailing table only repeats the letter and names the topic."""
+    body, key = _split_answer_key(data, path)
+    qs, inline, expl = {}, {}, {}
+    for p in re.split(r'^#{2,3} (?:Question\s+)?', body, flags=re.M)[1:]:
+        m = re.match(r'(\d+)\s*[.—–-]\s*(.*)\n', p, re.S) or re.match(r'(\d+)\.\s*(.*)\n', p, re.S)
+        if not m:
+            continue
+        n = int(m.group(1))
+        rest = m.group(2)
+        # the title is the first line of the heading; "(Single-select)" and the like are markers
+        title = rest.split('\n', 1)[0]
+        title = re.sub(r'\s*[（(][^)）]*[)）]\s*$', '', title).strip()
+        rest = rest.split('\n', 1)[1] if '\n' in rest else ''
+        # the question body: up to its own "**Correct answer" / "**Option explanations" / "**Hint"
+        q = re.split(r'^\*\*(?:Correct answers?|Option explanations|Hint|Explanation)', rest, flags=re.M)[0]
+        qs[n] = (title, _question_lines(q))
+        ca = re.search(r'^\*\*Correct answers?:\s*([^\n*]+)', rest, flags=re.M)
+        inline[n] = ca.group(1).strip() if ca else ''
+        # the explanation the question carries: the list under "**Option explanations:**"
+        oe = re.search(r'^\*\*Option explanations?:\*\*\s*\n?(.*?)(?=^\*\*(?:Hint|Explanation)|\n---|\Z)',
+                       rest, flags=re.M | re.S)
+        expl[n] = oe.group(1).strip() if oe else ''
+    table = _key_rows(key)
+    ans = {}
+    for n in sorted(qs):
+        letters = inline.get(n) or (table.get(n) or ('', ''))[0]
+        letters = re.split(r'\s+[—–-]\s+', letters)[0].strip()      # "B — False" -> "B"
+        # the table's third column is the topic; the explanation is the inline list
+        ans[n] = (letters, expl.get(n) or (table.get(n) or ('', ''))[1])
+    if sorted(qs) != sorted(ans):
+        raise SystemExit(f'{path}: questions {sorted(qs)} vs answers {sorted(ans)} do not match')
+    return qs, ans
+
+
+def parse_legacy(path, data):
+    """Layout A: '### N. Question' blocks; the answer and its explanation are in the table."""
+    body, key = _split_answer_key(data, path)
     qs = {}
     for p in re.split(r'^### ', body, flags=re.M)[1:]:
         m = re.match(r'(\d+)\. *(.*)\n', p, flags=re.S)
@@ -59,18 +140,35 @@ def parse(path):
         rest = re.sub(r'^\*[^*]*\*\s*', '', rest)          # a leading *(Single select)* marker
         title, mid = rest.split('\n', 1)
         title = re.sub(r'\s*\*[^*]*\*$', '', title).strip()   # or a trailing *(Select all…) marker
+        title = re.sub(r'\s*[（(][^)）]*[)）]\s*$', '', title).strip()
         lines = [l.strip() for l in mid.split('\n') if l.strip() and not l.startswith('```')]
         qs[n] = title.strip(), lines
-    ans = {}
-    for num, letters, expl in re.findall(r'^\|\s*(\d+)\s*\|\s*([^|]*?)\s*\|\s*([^|]*?)\s*\|', key, flags=re.M):
-        ans[int(num)] = (letters.strip(), expl.strip())
+    ans = _key_rows(key)
     if sorted(qs) != sorted(ans):
         raise SystemExit(f'{path}: questions {sorted(qs)} vs answers {sorted(ans)} do not match')
     return qs, ans
 
 
+def parse(path):
+    data = open(path, encoding='utf-8').read()
+    if re.search(r'^\*\*Correct answers?:', data, flags=re.M):
+        return parse_inline(path, data)
+    return parse_legacy(path, data)
+
+
+def quiz_order(path):
+    """The order the quizzes go into the deck. The app keeps the study progress by a card's
+    *place* in the deck, so the order matters: new sets are appended after the ones already
+    published, and a "-fresh" set that shares a number (quiz-04-fresh) follows its own number
+    (quiz-04) rather than jumping in front of it and shifting every card the reader has studied."""
+    base = os.path.basename(path)
+    m = re.match(r'quiz-(\d+)', base)
+    num = int(m.group(1)) if m else 999
+    return (num, 1 if '-fresh-' in base else 0, base)
+
+
 def main():
-    quizzes = sorted(glob.glob(os.path.join(HERE, 'quiz-*.md')))
+    quizzes = sorted(glob.glob(os.path.join(HERE, 'quiz-*.md')), key=quiz_order)
     rows = []
     for md in quizzes:
         qs, ans = parse(md)
@@ -78,7 +176,6 @@ def main():
             title, lines = qs[n]
             letters, expl = ans[n]
             rows.append([clean(title + '\n' + '\n'.join(lines)), clean(f'Answer: {letters}\n{expl}')])
-
     # the plain "front<TAB>back" list, useful for Anki Desktop too
     with open(os.path.join(HERE, 'week001_deck.tsv'), 'w', encoding='utf-8', newline='') as f:
         csv.writer(f, delimiter='\t').writerows(rows)
