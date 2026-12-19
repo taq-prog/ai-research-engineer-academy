@@ -1,6 +1,6 @@
 # Week 001 — Quiz Bank
 
-Thirty-six Python knowledge checks created for the Week 001 curriculum. Each quiz contains 10 questions and includes an answer key, explanations and hints.
+Thirty-seven Python knowledge checks created for the Week 001 curriculum. Each quiz contains 10 questions and includes an answer key, explanations and hints.
 
 ## Quizzes
 
@@ -59,6 +59,8 @@ Thirty-six Python knowledge checks created for the Week 001 curriculum. Each qui
 33. [Quiz 33 — Intermediate](quizzes/quiz-33-intermediate.md) — cached_property invalidation, cooperative __init_subclass__, typing.Annotated, Vector context manager protocol, pytest custom options and finalizers, Git cat-file, disjoint-set union complexity, pickle safety and cProfile cumulative time.
 
 34. [Quiz 34 — Intermediate](quizzes/quiz-34-intermediate.md) — signature binding, ContextVar reset tokens, read-only memoryviews, dataclass slots, pytest collection controls, Git skip-worktree, interval scheduling, future completion order and weakref finalizers.
+
+35. [Quiz 35 — Intermediate](quizzes/quiz-35-intermediate.md) — inherited slots, generic type defaults, import discovery, Vector membership, pytest parameter IDs and fixture scopes, Git intent-to-add, monotonic stacks, threading barriers and defaultdict.
 
 ## Suggested use
 
