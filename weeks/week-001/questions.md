@@ -1,6 +1,6 @@
 # Week 001 — Quiz Bank
 
-Thirty-eight Python knowledge checks created for the Week 001 curriculum. Each quiz contains 10 questions and includes an answer key, explanations and hints.
+Thirty-nine Python knowledge checks created for the Week 001 curriculum. Each quiz contains 10 questions and includes an answer key, explanations and hints.
 
 ## Quizzes
 
@@ -63,6 +63,8 @@ Thirty-eight Python knowledge checks created for the Week 001 curriculum. Each q
 35. [Quiz 35 — Intermediate](quizzes/quiz-35-intermediate.md) — inherited slots, generic type defaults, import discovery, Vector membership, pytest parameter IDs and fixture scopes, Git intent-to-add, monotonic stacks, threading barriers and defaultdict.
 
 36. [Quiz 36 — Intermediate](quizzes/quiz-36-intermediate.md) — descriptor precedence, ExceptionGroup matching, Unicode normalization, Vector rounding, pytest collection and hook wrappers, Git ignore diagnostics, monotonic-predicate binary search, async-generator cleanup and asyncio.Queue accounting.
+
+37. [Quiz 37 — Intermediate](quizzes/quiz-37-intermediate.md) — module-level __getattr__, copy protocol, Decimal local contexts, typing.overload, pytest report hooks and finalizers, Git attributes, prefix sums, Future cancellation and total_ordering.
 
 ## Suggested use
 
