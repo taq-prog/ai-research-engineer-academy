@@ -1,6 +1,6 @@
 # Week 001 — Quiz Bank
 
-Thirty-one Python knowledge checks created for the Week 001 curriculum. Each quiz contains 10 questions and includes an answer key, explanations and hints.
+Thirty-two Python knowledge checks created for the Week 001 curriculum. Each quiz contains 10 questions and includes an answer key, explanations and hints.
 
 ## Quizzes
 
@@ -49,6 +49,8 @@ Thirty-one Python knowledge checks created for the Week 001 curriculum. Each qui
 28. [Quiz 28 — Intermediate](quizzes/quiz-28-intermediate.md) — typing.Self, __class_getitem__, threading.Condition, Vector __divmod__, pytest caplog and parametrization IDs, Git restore from a commit, dictionary hash collisions, duplicate-heavy Two Sum pair counting and tracemalloc snapshots.
 
 29. [Quiz 29 — Intermediate](quizzes/quiz-29-intermediate.md) — typing.TypeVarTuple, __mro_entries__, threading.Semaphore, Vector __rmatmul__, pytest11 plugin entry points and parametrized fixture scope, Git diff against a commit, list slicing complexity, unique-value Two Sum and gc object inspection.
+
+30. [Quiz 30 — Intermediate](quizzes/quiz-30-intermediate.md) — functools.cached_property, weak references, importlib.reload, Vector __index__, pytest doctests, asyncio.to_thread/gather, Git rerere, heapq.merge complexity and Two Sum with binary search.
 
 ## Suggested use
 
