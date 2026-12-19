@@ -125,24 +125,20 @@ D. The hook is called only once after the entire test, regardless of its phases.
 
 **Hint:** A pytest test has distinct lifecycle phases; the hook name refers to creating a report for a test run phase.
 
-### 7. Git: initializing nested submodules (Single-select)
+### 7. Git: initializing nested submodules (True / False)
 
-A repository contains submodules, and some of those submodules contain their own submodules. After cloning the parent repository, which command initializes and checks out the recorded submodule revisions recursively?
+After cloning a repository that contains nested submodules, the command `git submodule update --init --recursive` initializes the submodules and checks out the revisions recorded by the parent repository, including nested submodules.
 
-A. `git submodule update --init --recursive`  
-B. `git submodule status --recursive`  
-C. `git fetch --all --prune`  
-D. `git checkout --recurse-submodules`
+A. True  
+B. False
 
-**Correct answer: A**
+**Correct answer: A — True**
 
 **Option explanations:**
 - **A — Correct.** --init initializes submodules that have not yet been initialized, --recursive applies the operation to nested submodules, and update checks out the revisions recorded by the superproject.
-- **B — Incorrect.** status reports submodule state; it does not initialize or update them.
-- **C — Incorrect.** fetch downloads remote refs but does not initialize and check out the recorded submodule revisions.
-- **D — Incorrect.** This is not the standard command for initializing and updating submodules after cloning.
+- **B — Incorrect.** This command is specifically used to initialize and update submodules recursively; merely fetching ordinary remote refs does not perform this setup.
 
-**Hint:** Combine the submodule update operation with both initialization and recursive traversal flags.
+**Hint:** The command combines initialization, update and recursive traversal.
 
 ### 8. Graph algorithms: topological sorting (True / False)
 
@@ -209,7 +205,7 @@ D. Sorts the input and yields groups of three equal values.
 | 4 | A | Vector __bytes__ |
 | 5 | A | pytest --setup-show |
 | 6 | A, B, C | pytest_runtest_makereport |
-| 7 | A | Git submodule update |
+| 7 | True | Git submodule update |
 | 8 | True | Topological sort complexity |
 | 9 | A, B, C | multiprocessing spawn |
 | 10 | A | itertools.batched |
