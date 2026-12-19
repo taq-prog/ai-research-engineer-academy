@@ -1,6 +1,6 @@
 # Week 001 — Quiz Bank
 
-Thirty-three Python knowledge checks created for the Week 001 curriculum. Each quiz contains 10 questions and includes an answer key, explanations and hints.
+Thirty-four Python knowledge checks created for the Week 001 curriculum. Each quiz contains 10 questions and includes an answer key, explanations and hints.
 
 ## Quizzes
 
@@ -53,6 +53,8 @@ Thirty-three Python knowledge checks created for the Week 001 curriculum. Each q
 30. [Quiz 30 — Intermediate](quizzes/quiz-30-intermediate.md) — functools.cached_property, weak references, importlib.reload, Vector __index__, pytest doctests, asyncio.to_thread/gather, Git rerere, heapq.merge complexity and Two Sum with binary search.
 
 31. [Quiz 31 — Intermediate](quizzes/quiz-31-intermediate.md) — dataclasses.KW_ONLY, Exception.add_note, itertools.accumulate, Vector __complex__, pytest --durations, asyncio.shield, Git sparse checkout, BFS complexity, inspect.Parameter kinds and collections.ChainMap.
+
+32. [Quiz 32 — Intermediate](quizzes/quiz-32-intermediate.md) — contextlib.suppress, functools.wraps, pathlib lexical containment, Vector __bytes__, pytest fixture diagnostics and report hooks, Git submodules, topological sorting, multiprocessing spawn and itertools.batched.
 
 ## Suggested use
 
